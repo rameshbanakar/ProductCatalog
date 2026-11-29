@@ -8,6 +8,7 @@ import ProductCatalog.example.ProductCatalog.Models.Category;
 import ProductCatalog.example.ProductCatalog.Models.Product;
 import ProductCatalog.example.ProductCatalog.Service.ProductService.IProductService;
 import ProductCatalog.example.ProductCatalog.Service.ProductService.ProductPitchService;
+import org.apache.tomcat.util.http.parser.Authorization;
 import org.springframework.data.domain.Page;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.beans.factory.annotation.Qualifier;
@@ -126,7 +127,8 @@ public class ProductController {
     }
 
     @DeleteMapping("/{id}")
-    public ResponseEntity<?> deleteProduct(@PathVariable("id") long id){
+    public ResponseEntity<?> deleteProduct(@PathVariable("id") long id, Authorization authorization){
+        System.out.println(authorization);
         boolean deleted=productService.deleteProduct(id);
         if(deleted){
             return ResponseEntity.ok().body(Map.of("Message","Deleted successfully"));
