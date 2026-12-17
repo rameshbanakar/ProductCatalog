@@ -1,9 +1,11 @@
 package ProductCatalog.example.ProductCatalog.Config;
 
+import ProductCatalog.example.ProductCatalog.Client.AuthClient;
 import jakarta.servlet.FilterChain;
 import jakarta.servlet.ServletException;
 import jakarta.servlet.http.HttpServletRequest;
 import jakarta.servlet.http.HttpServletResponse;
+import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.http.HttpEntity;
 import org.springframework.http.HttpHeaders;
@@ -24,12 +26,16 @@ import java.util.List;
 @Component
 public class TokenCheckFilter extends OncePerRequestFilter {
 
-    private final RestTemplate restTemplate;
+//    private final RestTemplate restTemplate;
     private final String authServiceBaseUrl;
 
-    public TokenCheckFilter(@Value("${auth.service.url}") String authServiceBaseUrl, RestTemplate restTemplate) {
+
+    private AuthClient authClient;
+
+    public TokenCheckFilter(@Value("${auth.service.url}") String authServiceBaseUrl, RestTemplate restTemplate,AuthClient authClient) {
         this.authServiceBaseUrl = authServiceBaseUrl;
-        this.restTemplate = restTemplate;
+//        this.restTemplate = restTemplate;
+        this.authClient=authClient;
     }
 
     @Override
@@ -43,18 +49,19 @@ public class TokenCheckFilter extends OncePerRequestFilter {
 
         try {
             String token = authHeader.substring(7);
-            HttpHeaders headers = new HttpHeaders();
-            headers.setBearerAuth(token);
+//            HttpHeaders headers = new HttpHeaders();
+//            headers.setBearerAuth(token);
 
-            ResponseEntity<UserDto> authResponse = restTemplate.exchange(
-                    authServiceBaseUrl + "/user/validate",
-                    HttpMethod.GET,
-                    new HttpEntity<>(headers),
-                    UserDto.class
-            );
-            System.out.println(authResponse);
-            UserDto user = authResponse.getBody();
-            System.out.println(user);
+//            ResponseEntity<UserDto> authResponse = restTemplate.exchange(
+//                    authServiceBaseUrl + "/user/validate",
+//                    HttpMethod.GET,
+//                    new HttpEntity<>(headers),
+//                    UserDto.class
+//            );
+            UserDto user=authClient.getAuthUserDto(token);
+//            System.out.println(authResponse);
+//            UserDto user = authResponse.getBody();
+            System.out.println("Mapped Email: " + user.getEmail() + " | Mapped Role: " + user.getRole());
             if (user != null) {
                 List<SimpleGrantedAuthority> authorities =
                         List.of(new SimpleGrantedAuthority("ROLE_" + user.getRole()));

@@ -14,6 +14,7 @@ import org.springframework.stereotype.Service;
 
 import java.math.BigDecimal;
 import java.util.Optional;
+import java.util.UUID;
 
 @Primary
 @Service
@@ -36,7 +37,7 @@ public class StorageProductService implements IProductService{
 
 
     @Override
-    public Product getProductById(long id) {
+    public Product getProductById(UUID id) {
         return productRepository.findById(id).orElse(null);
     }
 
@@ -59,7 +60,7 @@ public class StorageProductService implements IProductService{
     }
 
     @Override
-    public boolean deleteProduct(Long id) {
+    public boolean deleteProduct(UUID id) {
         if(id !=null){
             Optional<Product> productOptional=productRepository.findById(id);
             if(productOptional.isPresent()){

@@ -1,5 +1,7 @@
 package ProductCatalog.example.ProductCatalog.Config;
 
+
+import jakarta.servlet.DispatcherType;
 import org.springframework.boot.web.servlet.FilterRegistrationBean;
 import org.springframework.context.annotation.Configuration;
 import org.springframework.context.annotation.Bean;
@@ -20,7 +22,8 @@ public class SecurityConfig {
                 .sessionManagement(session -> session.sessionCreationPolicy(SessionCreationPolicy.STATELESS))
 
                 .authorizeHttpRequests(authorize -> authorize
-                        .requestMatchers(HttpMethod.GET,"v1/products/**").permitAll()
+                        .dispatcherTypeMatchers(DispatcherType.ERROR).permitAll()
+                        .requestMatchers(HttpMethod.GET,"/v1/products/**").permitAll()
                         .anyRequest().authenticated())
                 .addFilterBefore(tokenCheckFilter, UsernamePasswordAuthenticationFilter.class)
                 .build();

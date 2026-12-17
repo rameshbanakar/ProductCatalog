@@ -5,15 +5,16 @@ import org.springframework.data.domain.Page;
 import org.springframework.data.domain.Pageable;
 
 import java.math.BigDecimal;
+import java.util.UUID;
 
 public interface IProductService {
 
     Page<Product> getAllProduct(int page,int size,String sortBy,String sortDir);
-    Product getProductById(long id);
+    Product getProductById(UUID id);
     Product createProduct(Product product);
 
     Page<Product> search(BigDecimal minPrice, BigDecimal maxPrice, Pageable pageable);
 
-    boolean deleteProduct(Long id);
+    boolean deleteProduct(UUID id);
 
 }

@@ -1,5 +1,6 @@
 package ProductCatalog.example.ProductCatalog.Service.ProductService;
 
+import ProductCatalog.example.ProductCatalog.Client.GroqClient;
 import ProductCatalog.example.ProductCatalog.DTO.PitchReponseDto;
 import ProductCatalog.example.ProductCatalog.Models.Product;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -28,6 +29,8 @@ public class ProductPitchService {
 
     @Autowired
     private RestTemplate restTemplate;
+    @Autowired
+    private GroqClient groqClient;
 
     public String generatePitch(Product product){
         try{
@@ -49,11 +52,12 @@ public class ProductPitchService {
                     )
             );
             long startTime = System.nanoTime();
-            ResponseEntity<PitchReponseDto> responseEntity=restTemplate.postForEntity(API,new HttpEntity<>(body, headers),PitchReponseDto.class);
+//            ResponseEntity<PitchReponseDto> responseEntity=restTemplate.postForEntity(API,new HttpEntity<>(body, headers),PitchReponseDto.class);
+            PitchReponseDto reponse=groqClient.chat(body);
             long durationMs = (System.nanoTime() - startTime) / 1_000_000;
             System.out.print("3rd party API latency:"+durationMs );
-            if(responseEntity.getStatusCode().is2xxSuccessful() && responseEntity.hasBody()) {
-                return responseEntity.getBody().getChoices().get(0).getMessage().getContent();
+            if(reponse!=null && reponse.getChoices()!=null && !reponse.getChoices().isEmpty()) {
+                return reponse.getChoices().get(0).getMessage().getContent();
             }
             return "dummy pitch";
 

@@ -34,6 +34,7 @@ public class ProductMapper {
         productReponseDto.setDescription(product.getDescription());
         productReponseDto.setName(product.getName());
         productReponseDto.setPrice(product.getPrice());
+        productReponseDto.setId(product.getId());
 
         if(product.getCategory()!=null){
             CategoryResponseDto categoryResponseDto=new CategoryResponseDto();

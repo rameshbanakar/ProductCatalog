@@ -15,6 +15,7 @@ import org.springframework.web.client.RestTemplate;
 
 import java.math.BigDecimal;
 import java.util.List;
+import java.util.UUID;
 
 
 @Service
@@ -54,7 +55,7 @@ public class DummyJsonApiService implements IProductService{
     }
 
     @Override
-    public Product getProductById(long id) {
+    public Product getProductById(UUID id) {
        try{
            ResponseEntity<DummyJsonProductDto> reponseEntity=restTemplate.getForEntity(baseUrl+"/products/{id}", DummyJsonProductDto.class,id);
            DummyJsonProductDto body = reponseEntity.getBody();
@@ -80,7 +81,7 @@ public class DummyJsonApiService implements IProductService{
     }
 
     @Override
-    public boolean deleteProduct(Long id) {
+    public boolean deleteProduct(UUID id) {
         return false;
     }
 

@@ -20,10 +20,7 @@ import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 
 import java.math.BigDecimal;
-import java.util.ArrayList;
-import java.util.List;
-import java.util.Map;
-import java.util.NoSuchElementException;
+import java.util.*;
 
 @RestController
 @RequestMapping("/v1/products")
@@ -43,11 +40,11 @@ public class ProductController {
     private IProductService supplierService;
 
     @GetMapping("/{Id}")
-    public ResponseEntity<?> getProduct(@PathVariable("Id") long id){
+    public ResponseEntity<?> getProduct(@PathVariable("Id") UUID id){
         try {
             Product product = productService.getProductById(id);
             if(product==null){
-                return ResponseEntity.badRequest().build();
+                return ResponseEntity.status(HttpStatus.NOT_FOUND).build();
             }
             return ResponseEntity.ok(productMapper.toDto(product));
         } catch (IllegalArgumentException e) {
@@ -60,8 +57,8 @@ public class ProductController {
     }
 
     @GetMapping("/{id}/pitch")
-    public ResponseEntity<?> getPitch(@PathVariable("id") long id){
-        if(id < 1){
+    public ResponseEntity<?> getPitch(@PathVariable("id") UUID id){
+        if(id ==null){
             return new ResponseEntity<>(HttpStatus.BAD_REQUEST);
         }
 
@@ -127,7 +124,7 @@ public class ProductController {
     }
 
     @DeleteMapping("/{id}")
-    public ResponseEntity<?> deleteProduct(@PathVariable("id") long id, Authorization authorization){
+    public ResponseEntity<?> deleteProduct(@PathVariable("id") UUID id, Authorization authorization){
         System.out.println(authorization);
         boolean deleted=productService.deleteProduct(id);
         if(deleted){
